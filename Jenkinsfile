@@ -2,9 +2,16 @@ pipeline {
     agent any
 
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'Repository checked out successfully.'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Preparing Terraform configuration...'
             }
         }
 
@@ -22,10 +29,18 @@ pipeline {
             }
         }
 
-        stage('Terraform Validate') {
+        stage('Test') {
             steps {
                 dir('terraform') {
                     bat 'terraform validate'
+                }
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                dir('terraform') {
+                    bat 'terraform plan'
                 }
             }
         }
